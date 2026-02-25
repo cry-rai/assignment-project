@@ -1,7 +1,12 @@
+import { useDispatch, useSelector } from "react-redux";
+import { setSearchQuery } from "../../redux/action";
 
-export default function SearchBox({ searchQuery, onSearchQueryChange }) {
+export default function SearchBox() {
+  const dispatch = useDispatch();
+  const searchQuery = useSelector((state) => state.searchQuery);
+
   const handleSearchInputChange = (event) => {
-    onSearchQueryChange(event.target.value);
+    dispatch(setSearchQuery(event.target.value));
   };
 
   return (
@@ -20,3 +25,14 @@ export default function SearchBox({ searchQuery, onSearchQueryChange }) {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+

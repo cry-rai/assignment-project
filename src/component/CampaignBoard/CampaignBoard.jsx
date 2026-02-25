@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSelector } from "react-redux";
 import moment from "moment";
 
 export default function CampaignBoard({
   usersUrl = "https://jsonplaceholder.typicode.com/users",
-  searchQuery,
   selectedDateRange,
 }) {
+  // ✅ get searchQuery from Redux (single source of truth)
+  const searchQuery = useSelector((state) => state.searchQuery);
+
   // ----------------------------
   // Users state
   // ----------------------------
@@ -17,9 +20,8 @@ export default function CampaignBoard({
   // Campaigns state (populated via window.AddCampaigns)
   // ----------------------------
   const [campaignList, setCampaignList] = useState([]);
-
-  // Keep a stable ref so window.AddCampaigns can always append safely
   const setCampaignListRef = useRef(setCampaignList);
+
   useEffect(() => {
     setCampaignListRef.current = setCampaignList;
   }, [setCampaignList]);
@@ -39,6 +41,7 @@ export default function CampaignBoard({
         if (!response.ok) {
           throw new Error(`Failed to fetch users: ${response.status}`);
         }
+
         const usersApiResponse = await response.json();
 
         if (!isCancelled) {
@@ -60,6 +63,7 @@ export default function CampaignBoard({
     }
 
     fetchUsersList();
+
     return () => {
       isCancelled = true;
     };
@@ -77,7 +81,6 @@ export default function CampaignBoard({
   // ----------------------------
   const extractBudgetAmount = (campaignObject) => {
     if (!campaignObject || typeof campaignObject !== "object") return null;
-
     if (campaignObject.Budget != null) return campaignObject.Budget;
     if (campaignObject.budget != null) return campaignObject.budget;
 
@@ -91,8 +94,6 @@ export default function CampaignBoard({
 
   const parseCampaignDateString = (dateValue) => {
     if (!dateValue) return null;
-
-    // Accept both common variants; strict parsing
     const parsed = moment(String(dateValue).trim(), ["M/D/YYYY", "D/M/YYYY"], true);
     return parsed.isValid() ? parsed : null;
   };
@@ -119,7 +120,6 @@ export default function CampaignBoard({
 
   const formatBudgetShort = (budgetNumber) => {
     if (budgetNumber == null || Number.isNaN(budgetNumber)) return "—";
-
     const absoluteValue = Math.abs(budgetNumber);
 
     const formatScaled = (scaledValue, suffix) => {
@@ -132,10 +132,9 @@ export default function CampaignBoard({
     return `${Math.round(budgetNumber)} USD`;
   };
 
-  // ✅ Active campaign logic (restored)
+  // ✅ Active campaign logic
   const isCampaignActiveToday = (campaignStartDate, campaignEndDate) => {
     if (!campaignStartDate || !campaignEndDate) return false;
-
     const today = moment();
     return (
       today.isSameOrAfter(campaignStartDate, "day") &&
@@ -154,7 +153,6 @@ export default function CampaignBoard({
       }
 
       const normalizedCampaigns = campaignArray.map(normalizeCampaignRecord);
-
       setCampaignListRef.current((previousCampaigns) => [
         ...previousCampaigns,
         ...normalizedCampaigns,
