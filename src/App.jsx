@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import DateRange from "./component/DateRange/DateRange";
 import SearchBox from "./component/SearchBox/SearchBox";
 import CampaignBoard from "./component/CampaignBoard/CampaignBoard";
+import "./App.css";
 
 export default function App() {
   const [selectedDateRange, setSelectedDateRange] = useState({

@@ -1,79 +1,96 @@
-.page {
-  padding: 24px;
-  font-family: system-ui, Arial, sans-serif;
-}
-
-.frame {
-  border: 2px solid #222;
-  padding: 18px 18px 24px;
-  max-width: 980px;
-  background: #fff;
-}
-
 .dashboard {
   width: 100%;
 }
 
+/* Top bar: date range on left, search on right */
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 14px;
+  gap: 18px;
+  margin-bottom: 16px;
 }
 
 /* Date range */
 .dateRange {
   display: flex;
-  gap: 14px;
+  gap: 18px;
   align-items: center;
 }
 
 .dateInput {
-  width: 160px;
-  padding: 10px 12px;
-  border: 2px solid #222;
+  width: 150px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #222; /* thinner border like screenshot */
   outline: none;
-  font-size: 14px;
+  font-size: 13px;
   background: #fff;
+}
+
+/* Make empty date inputs look like faint placeholders (similar to screenshot) */
+.dateInput:invalid {
+  color: #9aa0a6;
+  font-style: italic;
 }
 
 /* Search box */
 .searchBox {
   display: flex;
-  align-items: stretch;
-  width: 320px;
+  align-items: center;
 }
 
 .searchInput {
-  flex: 1;
-  padding: 10px 12px;
-  border: 2px solid #222;
-  border-right: none;
+  width: 190px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #222;
+  border-right: none; /* flush with button */
   outline: none;
-  font-size: 14px;
+  font-size: 13px;
+  background: #fff;
 }
 
+.searchInput::placeholder {
+  color: #9aa0a6;
+  font-style: italic;
+}
+
+/* Blue icon button */
 .searchBtn {
-  width: 46px;
+  width: 36px;
+  height: 30px;
   background: #3f66b3;
   color: #fff;
-  border: 2px solid #222;
+  border: 1px solid #222;
   cursor: pointer;
   font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.searchBtn:hover {
+  filter: brightness(0.96);
+}
+
+.searchBtn:active {
+  transform: translateY(1px);
+}
+
+/* Meta */
 .meta {
   min-height: 18px;
   font-size: 12px;
   color: #666;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .error {
   color: #b00020;
 }
 
+/* Table */
 .tableWrap {
   overflow-x: auto;
 }
@@ -81,42 +98,65 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  table-layout: fixed;
+  font-size: 13px;
 }
 
 .table thead th {
   background: #3f66b3;
   color: #fff;
   text-align: left;
-  padding: 10px 12px;
+  padding: 8px 10px;
+  font-weight: 700;
+  border: 1px solid #e8e8e8;
 }
 
 .table tbody td {
-  padding: 10px 12px;
-  border-top: 1px solid #e6e6e6;
+  padding: 8px 10px;
+  border: 1px solid #efefef;
+  vertical-align: middle;
+}
+
+/* Column widths similar to screenshot */
+.table thead th:nth-child(1),
+.table tbody td:nth-child(1) {
+  width: 22%;
+}
+
+.table thead th:nth-child(2),
+.table tbody td:nth-child(2) {
+  width: 22%;
 }
 
 .empty {
-  padding: 14px 12px;
+  padding: 16px 10px !important;
   color: #666;
+  text-align: center;
 }
 
+/* Status */
 .dot {
   display: inline-block;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 999px;
   margin-right: 10px;
   vertical-align: middle;
 }
 
-.dot.green { background: #62b64e; }
-.dot.red { background: #e53935; }
+.dot.green {
+  background: #62b64e;
+}
+
+.dot.red {
+  background: #e53935;
+}
 
 .statusText {
   vertical-align: middle;
 }
 
+/* (Fix) Removed the trailing comma that broke CSS previously */
 .hint {
   margin-top: 10px;
   font-size: 12px;
