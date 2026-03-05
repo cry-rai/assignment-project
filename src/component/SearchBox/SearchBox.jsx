@@ -19,7 +19,7 @@ export default function SearchBox() {
         value={searchQuery}
         onChange={handleSearchInputChange}
       />
-      <button className="searchBtn" type="button" aria-label="Search">
+      <button className="searchBtn" type="button" aria-label="Search" disabled>
         🔍
       </button>
     </div>
